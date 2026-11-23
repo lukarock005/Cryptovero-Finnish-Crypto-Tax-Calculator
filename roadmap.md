@@ -1,4 +1,5 @@
 # CryptoTax FI
+- [x] Fix uploaded Coinbase demo import without sign-in, preserve selected files and verify all 220 rows
 - [x] Finnish dashboard, navigation, transaction review and settings
 - [x] Multi-file CSV mapping, validation, duplicates and private storage
 - [x] Deterministic FIFO, income classification and warning tests

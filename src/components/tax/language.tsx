@@ -1,6 +1,9 @@
 import { createContext, useContext, useEffect, useState, isValidElement, cloneElement, type ReactNode, type ReactElement } from 'react';
 export type Language='fi'|'en';
 const translations:Record<string,string>={
+'Käytä valittuja tiedostoja demotilassa':'Use selected files in demo mode',
+'Demotila ei korvaa omia tapahtumiasi.':'Demo mode cannot replace your personal transactions.',
+'Esimerkkitiedoston lataus epäonnistui':'Could not load the sample file',
 'Oma lompakko':'Own wallet',
 'Valitun vuoden verosäännöt vaativat erillisen tarkistuksen':'Tax rules for the selected year require separate verification','Yleiskatsaus':'Overview','Tapahtumat':'Transactions','Tuo tapahtumat':'Import transactions','Veroraportti':'Tax report','Asetukset':'Settings','Oma työtila':'My workspace','HENKILÖKOHTAINEN TYÖTILA':'PERSONAL WORKSPACE','Tietosi pysyvät omina':'Your data stays private','Yksityinen ja turvallinen työtila':'Private and secure workspace','Verohallinnon ohjeet':'Finnish tax guidance','Kirjaudu ulos':'Sign out','Kirjaudu sisään':'Sign in','Et ole kirjautunut':'Not signed in','Demotyötila':'Demo workspace','Esimerkkitapahtumat':'Sample transactions','Suomi':'Finland','Verovuosi':'Tax year',
 'Demotila · Esimerkkitiedot eivät ole omia tapahtumiasi.':'Demo mode · Sample data is not your personal transaction history.','Poistu demotilasta':'Exit demo','Kryptovarojesi verotilanne vuodelta':'Your crypto tax overview for','tapahtumaa':'transactions','pörssiä ja lompakkoa':'exchanges and wallets','Tiedot päivitetty':'Data updated','Valmis ensimmäiseen tuontiin':'Ready for your first import',

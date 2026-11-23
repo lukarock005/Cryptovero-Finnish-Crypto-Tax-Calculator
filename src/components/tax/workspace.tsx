@@ -12,6 +12,7 @@ export function WorkspaceProvider({children}:{children:ReactNode}) {
  const saving=useRef(false);
  useEffect(()=>{let alive=true;readLocalWorkspace().then(data=>{if(alive){setPersonal(data);setReady(true);}}).catch(()=>{if(alive)setStorageError(true);});return()=>{alive=false;};},[]);
  const current=demoData??personal;
+ useEffect(()=>{const years=current.transactions.map(t=>new Date(t.timestamp).getUTCFullYear()).filter(Number.isFinite);if(years.length&&!years.includes(year))setYear(Math.max(...years));},[current.transactions]);
  function setDemo(enabled:boolean){if(saving.current)return;setDemoData(enabled?(demoData??emptyWorkspace()):null);}
  async function save(transactions:Transaction[],files=current.files){
   if(!ready||saving.current)throw new Error('Laitteen tallennus ei ole vielä valmis. Yritä uudelleen.');

@@ -40,8 +40,8 @@ export function calculate(rows: Transaction[], year: number): Result[] {
  const outgoing = ['sell','swap'].includes(t.type);
  const incoming = ['buy','swap','staking','lending','mining','airdrop','deposit'].includes(t.type);
  if(t.suspicious && !t.reviewed) r.warnings.push('Epäilyttävä token: tarkista sopimus ja hinnan luotettavuus');
- if(['unknown','nft','airdrop','fee'].includes(t.type)) r.warnings.push('Verokohtelu vaatii luokittelun');
- if(['deposit','withdrawal'].includes(t.type)) r.warnings.push('Vahvista siirron omistajuus');
+ if(['unknown','nft','airdrop','fee'].includes(t.type) && !t.reviewed) r.warnings.push('Verokohtelu vaatii luokittelun');
+ if(['deposit','withdrawal'].includes(t.type) && !t.reviewed) r.warnings.push('Vahvista siirron omistajuus');
  if((outgoing || incoming) && value === null) r.warnings.push('Puuttuva hintatieto');
  const euroFee = t.feeCurrency === 'EUR' ? amount(t.fee) : new Decimal(0);
  if(amount(t.fee).gt(0) && t.feeCurrency !== 'EUR') r.warnings.push('Kryptomääräisen kulun verokohtelu tarkistettava');

@@ -35,3 +35,4 @@ use the editor.
 - Keep CSV parsing and positional mapping shared between browser preview and authenticated processing so review matches imported rows.
 - Use leaf route metadata and the shared Finnish workspace shell; financial styling uses semantic global CSS tokens.
 - Localize display text through the language context without translating stored asset identifiers or tax input; this preserves deterministic calculations across languages.
+- Merge browser-safe baseline transaction filter choices with imported values and give options explicit stored values; empty workspaces stay usable and language changes cannot alter filtering.

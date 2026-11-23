@@ -14,7 +14,7 @@ export const assetKey = (t: Transaction, incoming: boolean) => {
  const contract = incoming ? t.contract : t.sentContract;
  return contract ? `${t.network.toLowerCase()}:${contract.toLowerCase()}` : symbol.toUpperCase();
 };
-export function fingerprint(t: Transaction) { return [t.hash.toLowerCase(), t.timestamp, t.type, assetKey(t,false), t.sentAmount, assetKey(t,true), t.receivedAmount, t.wallet.toLowerCase(), t.hash ? '' : t.platform].join('|'); }
+export function fingerprint(t: Transaction) { return [t.hash.toLowerCase(), t.timestamp, t.type === 'transfer' ? (t.sentAsset ? 'withdrawal' : 'deposit') : t.type, assetKey(t,false), t.sentAmount, assetKey(t,true), t.receivedAmount, t.wallet.toLowerCase(), t.hash ? '' : t.platform].join('|'); }
 export function deduplicate(existing: Transaction[], incoming: Transaction[]) {
  const keys = new Set(existing.map(fingerprint)); let duplicates = 0;
  const rows = incoming.filter(t => { const key = fingerprint(t); if(keys.has(key)) {duplicates++; return false;} keys.add(key); return true; });
@@ -35,6 +35,7 @@ export function calculate(rows: Transaction[], year: number): Result[] {
  if(new Date(t.timestamp).getUTCFullYear()>year) continue;
  const r:Result = {transaction:t, proceeds:0,cost:0,expense:0,gain:null,capitalIncome:0,earnedIncome:0,batches:[],warnings:[...t.warnings]};
  if(t.excluded) {results.push(r); continue;}
+ if(year!==2026) r.warnings.push('Valitun vuoden verosäännöt vaativat erillisen tarkistuksen');
  const value = t.eur === '' ? null : amount(t.eur);
  const outgoing = ['sell','swap'].includes(t.type);
  const incoming = ['buy','swap','staking','lending','mining','airdrop','deposit'].includes(t.type);

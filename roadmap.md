@@ -1,9 +1,12 @@
 # CryptoTax FI
-- [ ] Finnish dashboard, navigation, transaction review and settings
-- [ ] Multi-file CSV mapping, validation, duplicates and private storage
-- [ ] Deterministic FIFO, income classification and warning tests
-- [ ] Finnish PDF and CSV exports, warning review and end-to-end verification
-- [ ] Historical pricing and contract-based risk evidence
-- [ ] Personal email authentication, no extra profile fields
-- [ ] Assignment PRD and flow diagram; explain running costs without annual report paywall
-- [ ] Finnish / English language selector in the top corner for classroom demonstration
+- [x] Finnish dashboard, navigation, transaction review and settings
+- [x] Multi-file CSV mapping, validation, duplicates and private storage
+- [x] Deterministic FIFO, income classification and warning tests
+- [x] Finnish PDF and CSV exports, warning review and signed-in end-to-end verification
+- [x] Historical daily reference and current contract-based market evidence; exact execution prices remain manually verified
+- [x] Personal email authentication, no extra profile fields
+- [x] Assignment PRD and flow diagram; explain running costs without annual report paywall
+- [x] Finnish / English language selector in the top corner for classroom demonstration
+
+## Remaining limits
+Exact historical execution-time prices need a suitable external data source; no missing prices are invented. Specialized tax cases and non-2026 rule sets require further validation before real filing. Multi-row exchange exports may require consolidation before positional import.

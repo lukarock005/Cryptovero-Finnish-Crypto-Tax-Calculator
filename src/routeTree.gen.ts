@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AsetuksetRouteImport } from './routes/asetukset'
+import { Route as KysyRouteImport } from './routes/kysy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TapahtumatRouteImport } from './routes/tapahtumat'
 import { Route as TuoRouteImport } from './routes/tuo'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 const AsetuksetRoute = AsetuksetRouteImport.update({
   id: '/asetukset',
   path: '/asetukset',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KysyRoute = KysyRouteImport.update({
+  id: '/kysy',
+  path: '/kysy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -50,6 +56,7 @@ const VeroraporttiRoute = VeroraporttiRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/asetukset': typeof AsetuksetRoute
+  '/kysy': typeof KysyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/tapahtumat': typeof TapahtumatRoute
   '/tuo': typeof TuoRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/asetukset': typeof AsetuksetRoute
+  '/kysy': typeof KysyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/tapahtumat': typeof TapahtumatRoute
   '/tuo': typeof TuoRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/asetukset': typeof AsetuksetRoute
+  '/kysy': typeof KysyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/tapahtumat': typeof TapahtumatRoute
   '/tuo': typeof TuoRoute
@@ -77,6 +86,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/asetukset'
+    | '/kysy'
     | '/reset-password'
     | '/tapahtumat'
     | '/tuo'
@@ -85,6 +95,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/asetukset'
+    | '/kysy'
     | '/reset-password'
     | '/tapahtumat'
     | '/tuo'
@@ -93,6 +104,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/asetukset'
+    | '/kysy'
     | '/reset-password'
     | '/tapahtumat'
     | '/tuo'
@@ -102,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AsetuksetRoute: typeof AsetuksetRoute
+  KysyRoute: typeof KysyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   TapahtumatRoute: typeof TapahtumatRoute
   TuoRoute: typeof TuoRoute
@@ -122,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/asetukset'
       fullPath: '/asetukset'
       preLoaderRoute: typeof AsetuksetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kysy': {
+      id: '/kysy'
+      path: '/kysy'
+      fullPath: '/kysy'
+      preLoaderRoute: typeof KysyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -158,6 +178,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AsetuksetRoute: AsetuksetRoute,
+  KysyRoute: KysyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   TapahtumatRoute: TapahtumatRoute,
   TuoRoute: TuoRoute,

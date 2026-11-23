@@ -1,7 +1,0 @@
-import { calculate, categories, summary, type Transaction } from './engine';
-// Browser-safe: builds a compact, deterministic text snapshot of the app's own calculations for the AI assistant.
-export function assistantContext(rows: Transaction[], year: number) {
-  const results = calculate(rows, year); const s = summary(results);
-  const lines = results.slice(0, 600).map(r => { const t = r.transaction; return [t.timestamp.slice(0, 16), categories[t.type], t.platform, t.network, t.sentAsset ? `-${t.sentAmount} ${t.sentAsset}` : '', t.receivedAsset ? `+${t.receivedAmount} ${t.receivedAsset}` : '', t.eur ? `${t.eur} EUR` : 'EUR puuttuu', r.gain === null ? '' : `voitto/tappio ${r.gain}`, r.capitalIncome ? `pääomatulo ${r.capitalIncome}` : '', r.earnedIncome ? `ansiotulo ${r.earnedIncome}` : '', t.excluded ? 'POISSULJETTU' : '', r.warnings.length ? `tarkistettavaa: ${r.warnings.join('; ')}` : ''].filter(Boolean).join(' | '); });
-  return [`Verovuosi ${year}. Tapahtumia ${results.length}${results.length > 600 ? ' (näytetään 600 ensimmäistä)' : ''}.`, `Yhteenveto: luovutushinnat ${s.proceeds.toFixed(2)} €, hankintamenot ${s.cost.toFixed(2)} €, luovutuskulut ${s.expenses.toFixed(2)} €, luovutusvoitot ${s.gains.toFixed(2)} €, luovutustappiot ${s.losses.toFixed(2)} €, nettovoitto ${(s.gains - s.losses).toFixed(2)} €, muut pääomatulot ${s.capital.toFixed(2)} €, ansiotulot ${s.earned.toFixed(2)} €, tarkistettavia ${s.review}, epäilyttäviä ${s.suspicious}.`, 'Tapahtumat:', ...lines].join('\n');
-}

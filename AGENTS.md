@@ -40,4 +40,3 @@ use the editor.
 - Use leaf route metadata and the shared Finnish workspace shell; financial styling uses semantic global CSS tokens.
 - Localize display text through the language context without translating stored asset identifiers or tax input; this preserves deterministic calculations across languages.
 - Merge browser-safe baseline transaction filter choices with imported values and give options explicit stored values; empty workspaces stay usable and language changes cannot alter filtering.
-- AI tax assistant: the browser sends the question plus an app-computed text snapshot to a server function that calls the AI Gateway; nothing is stored server-side, and AI never produces figures used in calculations or reports.

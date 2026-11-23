@@ -13,4 +13,4 @@
 - [x] Finnish / English language selector in the top corner for classroom demonstration
 
 ## Remaining limits
-Exact historical execution-time prices need a suitable external data source; no missing prices are invented. Specialized tax cases and non-2026 rule sets require further validation before real filing. Multi-row exchange exports may require consolidation before positional import.
+Exact historical execution-time prices need a suitable external data source; no missing prices are invented. Specialized tax cases and non-2026 rule sets require further validation before real filing. Multi-row exchange exports may require consolidation before positional import.- [x] 280-row BTC/ETH classroom demo CSV with exactly two review items (Files)

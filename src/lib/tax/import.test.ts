@@ -1,8 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { parseCsv, preview, timestampValue } from './import';
+import { decodeCsv, parseCsv, preview, timestampValue } from './import';
 
 describe('Uploaded Coinbase demo CSV', () => {
+  it('preserves the original UTF-8 BOM for original-file downloads while still parsing rows',()=>{
+    const bytes=new Uint8Array([239,187,191,100,97,116,101,44,116,121,112,101,10,50,48,50,54,45,48,49,45,48,49,44,98,117,121]);
+    const text=decodeCsv(bytes.buffer);
+    expect(text.charCodeAt(0)).toBe(0xFEFF);
+    expect(parseCsv(text).header).toEqual(['date','type']);
+  });
   it('accepts all 220 rows without notes and retains their original record numbers', () => {
     const text = readFileSync('src/lib/tax/fixtures/coinbase-demo.csv', 'utf8');
     const parsed = parseCsv(text);

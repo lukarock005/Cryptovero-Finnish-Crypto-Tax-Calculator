@@ -1,24 +1,28 @@
-import { useQueryClient } from '@tanstack/react-query';
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { useServerFn } from '@tanstack/react-start';
-import { supabase } from '@/integrations/supabase/client';
-import { loadWorkspace, saveWorkspace } from '@/lib/tax/workspace.functions';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { type Transaction } from '@/lib/tax/engine';
-import { toast } from 'sonner';
-import type { User } from '@supabase/supabase-js';
-export type ImportFile={id:string;name:string;path:string;count:number;date:string;platform:string};
-type Workspace={transactions:Transaction[];files:ImportFile[];year:number;setYear:(y:number)=>void;user:User|null;demo:boolean;setDemo:(b:boolean)=>void;save:(t:Transaction[],f?:ImportFile[])=>Promise<void>;busy:boolean;ready:boolean};
+import { changedWorkspace, emptyWorkspace, readLocalWorkspace, writeLocalWorkspace, type ImportFile, type LocalWorkspace } from '@/lib/tax/local-workspace';
+export type { ImportFile } from '@/lib/tax/local-workspace';
+type Workspace={transactions:Transaction[];files:ImportFile[];year:number;setYear:(y:number)=>void;demo:boolean;setDemo:(b:boolean)=>void;save:(t:Transaction[],f?:ImportFile[])=>Promise<void>;restore:(data:LocalWorkspace)=>Promise<void>;backup:()=>LocalWorkspace;busy:boolean;ready:boolean;storageError:boolean};
 const Context=createContext<Workspace|null>(null);
 export function WorkspaceProvider({children}:{children:ReactNode}) {
- const [user,setUser]=useState<User|null>(null);const [ready,setReady]=useState(false);const [transactions,setTransactions]=useState<Transaction[]>([]);const [files,setFiles]=useState<ImportFile[]>([]);const [year,setYear]=useState(2026);const [demo,setDemo]=useState(false);const [busy,setBusy]=useState(false);
- const queryClient=useQueryClient();
- const load=useServerFn(loadWorkspace);const store=useServerFn(saveWorkspace);
- useEffect(()=>{let alive=true;supabase.auth.getUser().then(({data})=>{if(alive){setUser(data.user);setReady(true);}});const {data}=supabase.auth.onAuthStateChange((event,session)=>{if(['SIGNED_IN','SIGNED_OUT','USER_UPDATED'].includes(event)){setUser(session?.user??null);setTransactions([]);setFiles([]);setDemo(false);}});return ()=>{alive=false;data.subscription.unsubscribe();};},[]);
- const query=useQuery({queryKey:['workspace',user?.id],queryFn:()=>load(),enabled:Boolean(user)&&!demo,refetchOnWindowFocus:false});
- useEffect(()=>{if(query.data&&!demo){setTransactions(Array.isArray(query.data.transactions)?query.data.transactions as unknown as Transaction[]:[]);setFiles(Array.isArray(query.data.files)?query.data.files as unknown as ImportFile[]:[]);}},[query.data,demo]);
- useEffect(()=>{if(query.error)toast.error('Tietojen lataus epäonnistui. Yritä uudelleen.');},[query.error]);
- async function save(t:Transaction[],f=files) {setBusy(true);try{if(user&&!demo)await store({data:{transactions:t,files:f}});setTransactions(t);setFiles(f);if(user&&!demo)queryClient.setQueryData(['workspace',user.id],{user_id:user.id,transactions:t,files:f,updated_at:new Date().toISOString()});}finally{setBusy(false);}}
- return <Context.Provider value={{transactions,files,year,setYear,user,demo,setDemo,save,busy,ready}}>{children}</Context.Provider>;
+ const [personal,setPersonal]=useState<LocalWorkspace>(emptyWorkspace);
+ const [demoData,setDemoData]=useState<LocalWorkspace|null>(null);
+ const [year,setYear]=useState(2026);
+ const [ready,setReady]=useState(false);const [busy,setBusy]=useState(false);const [storageError,setStorageError]=useState(false);
+ const saving=useRef(false);
+ useEffect(()=>{let alive=true;readLocalWorkspace().then(data=>{if(alive){setPersonal(data);setReady(true);}}).catch(()=>{if(alive)setStorageError(true);});return()=>{alive=false;};},[]);
+ const current=demoData??personal;
+ function setDemo(enabled:boolean){if(saving.current)return;setDemoData(enabled?(demoData??emptyWorkspace()):null);}
+ async function save(transactions:Transaction[],files=current.files){
+  if(!ready||saving.current)throw new Error('Laitteen tallennus ei ole vielä valmis. Yritä uudelleen.');
+  saving.current=true;setBusy(true);
+  try{const next=changedWorkspace(current,transactions,files,new Date().toISOString());if(demoData)setDemoData(next);else{await writeLocalWorkspace(next);setPersonal(next);}}finally{saving.current=false;setBusy(false);}
+ }
+ async function restore(data:LocalWorkspace){
+  if(!ready||saving.current)throw new Error('Laitteen tallennus ei ole vielä valmis. Yritä uudelleen.');
+  saving.current=true;setBusy(true);
+  try{await writeLocalWorkspace(data);setPersonal(data);setDemoData(null);}finally{saving.current=false;setBusy(false);}
+ }
+ return <Context.Provider value={{transactions:current.transactions,files:current.files,year,setYear,demo:demoData!==null,setDemo,save,restore,backup:()=>current,busy,ready,storageError}}>{children}</Context.Provider>;
 }
 export function useWorkspace(){const c=useContext(Context);if(!c)throw new Error('Työtila puuttuu');return c;}

@@ -10,7 +10,13 @@ bun run dev
 bun test
 ```
 
-For Vitest suites, run `bunx vitest run`. Private persistence requires the connected Lovable Cloud environment and the integration-generated environment configuration; do not commit secrets. Demo mode works without an account.
+For Vitest suites, run `bunx vitest run`. No account or sign-in is required. Personal transactions, original CSV text and correction history are stored in this browser's IndexedDB on this device. The core import, review and calculation flow does not send transaction files to Cloud.
+
+## Personal installation and backups
+
+Publish the app and open it in a browser. **Asetukset / Settings → Asenna äppi / Install app** offers the browser installation prompt or platform-specific home-screen instructions. This is an installable web app, not a native executable. Opening it may require internet; no offline service worker is installed. Optional public market lookups also require internet.
+
+Use **Lataa varmuuskopio / Download backup** to save a JSON copy containing transactions, original files and correction history, and **Palauta varmuuskopio / Restore backup** to restore it on another device. Existing device data is replaced only after confirmation. Clearing browser data, using private browsing or changing the app's origin can lose access to local data; keep a separate backup. Other people using the same browser profile can access it. Legacy Cloud records and owner policies are left unchanged and are not automatically imported into the device workspace.
 
 ## Classroom demonstration
 
@@ -21,7 +27,7 @@ For Vitest suites, run `bunx vitest run`. Private persistence requires the conne
 5. Mark the fake USDC incoming token as spam, write a reason, and save its exclusion.
 6. Review the annual tax summary, confirm the data and download the Finnish PDF and CSV exports.
 
-Demo data is separate from private data and is cleared on reload. For persistence, create an email account, confirm the email and import the downloaded sample CSV in your signed-in workspace instead.
+Demo data is separate from personal device data and is cleared on reload. Exiting a demo restores the personal workspace without changing it. Importing a selected CSV directly in the personal workspace persists it without an account; opening demo mode with a selected file keeps that file selected.
 
 ## Assignment files
 
@@ -31,7 +37,7 @@ Demo data is separate from private data and is cleared on reload. For persistenc
 
 ## Verified
 
-17 automated tests cover routing, cross-year FIFO, gains/losses, swaps, internal transfers, duplicate reimports, missing prices, staking/lending/mining, contract identity and CSV formats. Browser checks covered signed-in CSV processing, private file storage, read-back after reload, corrections, exclusion, duplicate retry, PDF/CSV downloads and mobile layouts.
+Automated tests cover cross-year FIFO, gains/losses, swaps, internal transfers, duplicate reimports, missing prices, staking/lending/mining, contract identity, the complete 220-row Coinbase demo, UTC normalization, local persistence, backup validation and preservation of original CSVs. Browser checks cover account-free import, reload read-back, corrections, duplicate retry, demo isolation, backup and mobile Finnish/English views.
 
 ## Important limitations
 

@@ -1,4 +1,7 @@
 # CryptoTax FI
+- [x] Audit all import and demo paths for consistent file selection and date handling
+- [x] Remove sign-in requirement and persist personal transactions on the user's device
+- [x] Add installable app metadata and instructions; device installation needs the published app
 - [x] Fix uploaded Coinbase demo import without sign-in, preserve selected files and verify all 220 rows
 - [x] Finnish dashboard, navigation, transaction review and settings
 - [x] Multi-file CSV mapping, validation, duplicates and private storage

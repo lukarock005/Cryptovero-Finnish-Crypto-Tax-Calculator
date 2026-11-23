@@ -31,8 +31,11 @@ use the editor.
 
 ## Application rules
 - Keep tax calculations in a browser-safe deterministic Decimal-based engine; never use AI or UI totals for financial calculations.
-- Persist personal workspace through authenticated server functions with owner RLS; demo data is opt-in and in-memory, separate from personal data.
-- Keep CSV parsing and positional mapping shared between browser preview and authenticated processing so review matches imported rows.
+- Persist the personal workspace and original CSVs atomically in IndexedDB; keep opt-in demos in separate memory so they never overwrite personal data.
+- Use the same browser-safe CSV parser and positional mapping for preview and import so reviewed rows match saved rows.
+- Keep legacy Cloud records and owner policies untouched; the device-only interface does not call private workspace or auth functions.
+- Public market-reference functions accept only bounded asset/date or contract/network inputs and never read personal data; lookup failure must leave manual correction available.
+- Installation is manifest-only with app icons and browser install prompts; do not add an offline service worker unless offline opening is explicitly requested.
 - Normalize exchange UTC date strings to ISO before parsing so Safari and server previews agree.
 - Use leaf route metadata and the shared Finnish workspace shell; financial styling uses semantic global CSS tokens.
 - Localize display text through the language context without translating stored asset identifiers or tax input; this preserves deterministic calculations across languages.

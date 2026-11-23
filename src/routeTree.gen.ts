@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AsetuksetRouteImport } from './routes/asetukset'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as TapahtumatRouteImport } from './routes/tapahtumat'
+import { Route as TuoRouteImport } from './routes/tuo'
+import { Route as VeroraporttiRouteImport } from './routes/veroraportti'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AsetuksetRoute = AsetuksetRouteImport.update({
+  id: '/asetukset',
+  path: '/asetukset',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TapahtumatRoute = TapahtumatRouteImport.update({
+  id: '/tapahtumat',
+  path: '/tapahtumat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TuoRoute = TuoRouteImport.update({
+  id: '/tuo',
+  path: '/tuo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VeroraporttiRoute = VeroraporttiRouteImport.update({
+  id: '/veroraportti',
+  path: '/veroraportti',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/asetukset': typeof AsetuksetRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/tapahtumat': typeof TapahtumatRoute
+  '/tuo': typeof TuoRoute
+  '/veroraportti': typeof VeroraporttiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/asetukset': typeof AsetuksetRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/tapahtumat': typeof TapahtumatRoute
+  '/tuo': typeof TuoRoute
+  '/veroraportti': typeof VeroraporttiRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/asetukset': typeof AsetuksetRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/tapahtumat': typeof TapahtumatRoute
+  '/tuo': typeof TuoRoute
+  '/veroraportti': typeof VeroraporttiRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/asetukset'
+    | '/reset-password'
+    | '/tapahtumat'
+    | '/tuo'
+    | '/veroraportti'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/asetukset'
+    | '/reset-password'
+    | '/tapahtumat'
+    | '/tuo'
+    | '/veroraportti'
+  id:
+    | '__root__'
+    | '/'
+    | '/asetukset'
+    | '/reset-password'
+    | '/tapahtumat'
+    | '/tuo'
+    | '/veroraportti'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AsetuksetRoute: typeof AsetuksetRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  TapahtumatRoute: typeof TapahtumatRoute
+  TuoRoute: typeof TuoRoute
+  VeroraporttiRoute: typeof VeroraporttiRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/asetukset': {
+      id: '/asetukset'
+      path: '/asetukset'
+      fullPath: '/asetukset'
+      preLoaderRoute: typeof AsetuksetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tapahtumat': {
+      id: '/tapahtumat'
+      path: '/tapahtumat'
+      fullPath: '/tapahtumat'
+      preLoaderRoute: typeof TapahtumatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tuo': {
+      id: '/tuo'
+      path: '/tuo'
+      fullPath: '/tuo'
+      preLoaderRoute: typeof TuoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/veroraportti': {
+      id: '/veroraportti'
+      path: '/veroraportti'
+      fullPath: '/veroraportti'
+      preLoaderRoute: typeof VeroraporttiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AsetuksetRoute: AsetuksetRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  TapahtumatRoute: TapahtumatRoute,
+  TuoRoute: TuoRoute,
+  VeroraporttiRoute: VeroraporttiRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

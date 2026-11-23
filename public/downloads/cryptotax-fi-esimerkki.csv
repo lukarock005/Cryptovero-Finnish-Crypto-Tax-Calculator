@@ -1,0 +1,13 @@
+timestamp,type,sent asset,sent amount,received asset,received amount,fee,fee currency,eur,platform,network,hash,wallet,contract
+2025-05-10T12:00:00Z,buy,EUR,4500,BTC,0.1,5,EUR,4500,Coinbase,,,,
+2025-08-15T10:00:00Z,buy,EUR,6000,ETH,3,4,EUR,6000,Kraken,,,,
+2026-02-10T14:00:00Z,sell,ETH,0.5,EUR,1500,3,EUR,1500,Kraken,,,,
+2026-03-05T09:00:00Z,swap,ETH,0.4,USDC,1200,2,EUR,1100,Coinbase,Base,,,
+2026-03-10T12:00:00Z,buy,EUR,1000,SOL,10,1,EUR,1000,Binance,Solana,,,
+2026-04-12T12:00:00Z,swap,SOL,2,JUP,350,1,EUR,180,GMGN,Solana,,,
+2026-05-20T08:00:00Z,staking,,,ETH,0.03,0,EUR,90,Kraken,,,,
+2026-06-10T10:00:00Z,withdrawal,ETH,0.2,,,0,EUR,,Kraken,Ethereum,own-transfer,oma-kraken,
+2026-06-10T10:05:00Z,deposit,,,ETH,0.2,0,EUR,,Oma lompakko,Ethereum,own-transfer,oma-eth,
+2026-07-01T12:00:00Z,mining,,,BTC,0.001,0,EUR,65,Oma lompakko,,,,
+2026-08-10T09:00:00Z,buy,EUR,50,UNKNOWN,100,0,EUR,,Oma lompakko,Solana,,,
+2026-09-12T12:00:00Z,airdrop,,,USDC,1000,0,EUR,,Oma lompakko,Base,fake-token,oma-base,0x000000000000000000000000000000000000dead

@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep tax calculations in a browser-safe deterministic Decimal-based engine; never use AI or UI totals for financial calculations.
+- Persist personal workspace through authenticated server functions with owner RLS; demo data is opt-in and in-memory, separate from personal data.
+- Keep CSV parsing and positional mapping shared between browser preview and authenticated processing so review matches imported rows.
+- Use leaf route metadata and the shared Finnish workspace shell; financial styling uses semantic global CSS tokens.

@@ -41,3 +41,17 @@ describe('Uploaded Coinbase demo CSV', () => {
     }
   });
 });
+describe('Chain explorer CSV', () => {
+  it('reads "Timestamp (UTC)" columns without a UTC suffix as UTC', () => {
+    const parsed = parseCsv('Transaction ID,Timestamp (UTC),Blockchain,Asset,Transaction Type,Amount,Value (EUR)\nX,2024-01-03 19:46:01,Ethereum,ETH,Receive,1.28,4362.67\n');
+    const rows = preview(parsed.rows, parsed.mapping, 'Wallet', 'unknown', parsed.headerRow);
+    expect(rows[0]?.error).toBe('');
+    expect(rows[0]?.transaction?.timestamp).toBe('2024-01-03T19:46:01.000Z');
+    expect(rows[0]?.transaction?.network).toBe('Ethereum');
+  });
+});
+describe('Hash column preference', () => {
+  it('prefers Transaction Hash over Transaction ID', () => {
+    expect(parseCsv('Transaction ID,Timestamp,Transaction Hash\nA,2024-01-01,abc\n').mapping.hash).toBe(2);
+  });
+});

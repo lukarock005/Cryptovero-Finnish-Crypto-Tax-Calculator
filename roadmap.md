@@ -1,4 +1,5 @@
 # CryptoTax FI
+- [ ] Agree seed-round purchase, token ownership and vesting treatment with the user before implementing tax integration
 - [x] Audit all import and demo paths for consistent file selection and date handling
 - [x] Remove sign-in requirement and persist personal transactions on the user's device
 - [x] Add installable app metadata and instructions; device installation needs the published app

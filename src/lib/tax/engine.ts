@@ -64,7 +64,7 @@ export function calculate(rows: Transaction[], year: number): Result[] {
  const trustworthy=!(t.suspicious && !t.reviewed);
  const cost= t.type==='deposit' || !trustworthy ? null : value === null ? null : value.plus(t.type==='buy' ? euroFee : 0);
  list.push({id:t.id,timestamp:t.timestamp,qty,unit:cost?.div(qty) ?? null}); inventory.set(assetKey(t,true),list);
- if(value!==null && trustworthy) {if(['staking','lending'].includes(t.type)) r.capitalIncome=value.toNumber(); if(t.type==='mining') r.earnedIncome=value.toNumber();}
+ if(value!==null && trustworthy) {if(['staking','lending','airdrop'].includes(t.type)) r.capitalIncome=value.toNumber(); if(t.type==='mining') r.earnedIncome=value.toNumber();}
  }
  r.warnings=[...new Set(r.warnings)]; results.push(r);
  }

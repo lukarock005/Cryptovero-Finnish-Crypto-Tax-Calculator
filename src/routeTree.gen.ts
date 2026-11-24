@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AsetuksetRouteImport } from './routes/asetukset'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SeedRouteImport } from './routes/seed'
 import { Route as TapahtumatRouteImport } from './routes/tapahtumat'
 import { Route as TuoRouteImport } from './routes/tuo'
 import { Route as VeroraporttiRouteImport } from './routes/veroraportti'
@@ -29,6 +30,11 @@ const AsetuksetRoute = AsetuksetRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeedRoute = SeedRouteImport.update({
+  id: '/seed',
+  path: '/seed',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TapahtumatRoute = TapahtumatRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/asetukset': typeof AsetuksetRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/seed': typeof SeedRoute
   '/tapahtumat': typeof TapahtumatRoute
   '/tuo': typeof TuoRoute
   '/veroraportti': typeof VeroraporttiRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/asetukset': typeof AsetuksetRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/seed': typeof SeedRoute
   '/tapahtumat': typeof TapahtumatRoute
   '/tuo': typeof TuoRoute
   '/veroraportti': typeof VeroraporttiRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/asetukset': typeof AsetuksetRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/seed': typeof SeedRoute
   '/tapahtumat': typeof TapahtumatRoute
   '/tuo': typeof TuoRoute
   '/veroraportti': typeof VeroraporttiRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/asetukset'
     | '/reset-password'
+    | '/seed'
     | '/tapahtumat'
     | '/tuo'
     | '/veroraportti'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/asetukset'
     | '/reset-password'
+    | '/seed'
     | '/tapahtumat'
     | '/tuo'
     | '/veroraportti'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/asetukset'
     | '/reset-password'
+    | '/seed'
     | '/tapahtumat'
     | '/tuo'
     | '/veroraportti'
@@ -103,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AsetuksetRoute: typeof AsetuksetRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SeedRoute: typeof SeedRoute
   TapahtumatRoute: typeof TapahtumatRoute
   TuoRoute: typeof TuoRoute
   VeroraporttiRoute: typeof VeroraporttiRoute
@@ -129,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seed': {
+      id: '/seed'
+      path: '/seed'
+      fullPath: '/seed'
+      preLoaderRoute: typeof SeedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tapahtumat': {
@@ -159,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AsetuksetRoute: AsetuksetRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SeedRoute: SeedRoute,
   TapahtumatRoute: TapahtumatRoute,
   TuoRoute: TuoRoute,
   VeroraporttiRoute: VeroraporttiRoute,

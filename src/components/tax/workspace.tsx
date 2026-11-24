@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { type Transaction } from '@/lib/tax/engine';
 import { changedWorkspace, emptyWorkspace, readLocalWorkspace, writeLocalWorkspace, type ImportFile, type LocalWorkspace } from '@/lib/tax/local-workspace';
 export type { ImportFile } from '@/lib/tax/local-workspace';
-type Workspace={transactions:Transaction[];files:ImportFile[];year:number;setYear:(y:number)=>void;demo:boolean;setDemo:(b:boolean)=>void;save:(t:Transaction[],f?:ImportFile[])=>Promise<void>;restore:(data:LocalWorkspace)=>Promise<void>;backup:()=>LocalWorkspace;busy:boolean;ready:boolean;storageError:boolean};
+type Workspace={transactions:Transaction[];files:ImportFile[];seeds:LocalWorkspace['seeds'];year:number;setYear:(y:number)=>void;demo:boolean;setDemo:(b:boolean)=>void;save:(t:Transaction[],f?:ImportFile[])=>Promise<void>;saveSeeds:(s:LocalWorkspace['seeds'],t?:Transaction[])=>Promise<void>;restore:(data:LocalWorkspace)=>Promise<void>;backup:()=>LocalWorkspace;busy:boolean;ready:boolean;storageError:boolean};
 const Context=createContext<Workspace|null>(null);
 export function WorkspaceProvider({children}:{children:ReactNode}) {
  const [personal,setPersonal]=useState<LocalWorkspace>(emptyWorkspace);
@@ -19,11 +19,16 @@ export function WorkspaceProvider({children}:{children:ReactNode}) {
   saving.current=true;setBusy(true);
   try{const next=changedWorkspace(current,transactions,files,new Date().toISOString());if(demoData)setDemoData(next);else{await writeLocalWorkspace(next);setPersonal(next);}}finally{saving.current=false;setBusy(false);}
  }
+ async function saveSeeds(seeds:LocalWorkspace['seeds'],transactions=current.transactions){
+  if(!ready||saving.current)throw new Error('Laitteen tallennus ei ole vielä valmis. Yritä uudelleen.');
+  saving.current=true;setBusy(true);
+  try{const next=changedWorkspace(current,transactions,current.files,new Date().toISOString(),seeds);if(demoData)setDemoData(next);else{await writeLocalWorkspace(next);setPersonal(next);}}finally{saving.current=false;setBusy(false);}
+ }
  async function restore(data:LocalWorkspace){
   if(!ready||saving.current)throw new Error('Laitteen tallennus ei ole vielä valmis. Yritä uudelleen.');
   saving.current=true;setBusy(true);
   try{await writeLocalWorkspace(data);setPersonal(data);setDemoData(null);}finally{saving.current=false;setBusy(false);}
  }
- return <Context.Provider value={{transactions:current.transactions,files:current.files,year,setYear,demo:demoData!==null,setDemo,save,restore,backup:()=>current,busy,ready,storageError}}>{children}</Context.Provider>;
+ return <Context.Provider value={{transactions:current.transactions,files:current.files,seeds:current.seeds,year,setYear,demo:demoData!==null,setDemo,save,saveSeeds,restore,backup:()=>current,busy,ready,storageError}}>{children}</Context.Provider>;
 }
 export function useWorkspace(){const c=useContext(Context);if(!c)throw new Error('Työtila puuttuu');return c;}

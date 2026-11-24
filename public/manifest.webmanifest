@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "CryptoTax FI",
-  "short_name": "CryptoTax FI",
+  "name": "CryptoVero",
+  "short_name": "CryptoVero",
   "description": "Personal Finnish crypto tax workspace. No account required.",
   "lang": "fi",
   "start_url": "/",

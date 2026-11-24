@@ -1,7 +1,7 @@
-# CryptoTax FI — Product Requirements Document
+# CryptoVero — Product Requirements Document
 
 ## Idea summary
-CryptoTax FI helps a Finnish private investor calculate crypto gains, losses and reward income from exchange and wallet CSV exports. It replaces a recurring annual reporting subscription with a personally controlled tax workspace. A Finnish / English interface also makes the working prototype suitable for a classroom demonstration, while the tax report remains Finnish.
+CryptoVero helps a Finnish private investor calculate crypto gains, losses and reward income from exchange and wallet CSV exports. It replaces a recurring annual reporting subscription with a personally controlled tax workspace. A Finnish / English interface also makes the working prototype suitable for a classroom demonstration, while the tax report remains Finnish.
 
 ## Problem, users and value
 - User: one Finnish private investor with transactions on several services and chains.

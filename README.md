@@ -1,4 +1,4 @@
-# CryptoTax FI
+# CryptoVero
 
 Personal Finnish crypto-tax workspace with a Finnish / English interface. No annual report paywall.
 

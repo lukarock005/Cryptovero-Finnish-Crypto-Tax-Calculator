@@ -29,7 +29,7 @@ const translations:Record<string,string>={
 'Markkinatietojen tarkistus tarvitsee internetyhteyden.':'Market evidence lookup needs an internet connection.',
 'Äppi asennettu':'App installed',
 'Asenna äppi':'Install app',
-'Asenna CryptoVero':'Install CryptoVero',
+'Asenna CryptoVero':'Install CryptoVero','Verovelvollisen nimi raporttiin (valinnainen)':'Taxpayer name on the report (optional)',
 'Avaa julkaistu äppi selaimessa. Esikatselun sisällä asennus ei ole käytettävissä.':'Open the published app in your browser. Installation is not available inside the preview.',
 'iPhone / iPad: Safari → Jaa → Lisää Koti-valikkoon.':'iPhone / iPad: Safari → Share → Add to Home Screen.',
 'Android: Chrome → valikko → Asenna sovellus tai Lisää aloitusnäyttöön.':'Android: Chrome → menu → Install app or Add to Home Screen.',

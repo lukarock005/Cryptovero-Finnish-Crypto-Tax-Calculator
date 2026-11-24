@@ -48,7 +48,7 @@ export function Landing() {
           </ul>
           <div className="landing-actions">
             <Link to="/tuo" className="landing-cta">{t('Aloita tästä')}<ArrowRight size={17} /></Link>
-            <Link to="/yleiskatsaus" className="landing-cta-ghost">{t('Katso demotilaa')}</Link>
+            <Link to="/yleiskatsaus" className="landing-cta-ghost">{t('Avaa työtila')}</Link>
           </div>
         </div>
         <div className="landing-hero-visual">
@@ -85,8 +85,8 @@ export function Landing() {
         <div className="landing-final">
           <Wallet size={22} />
           <div>
-            <strong>{t('Valmis kokeilemaan?')}</strong>
-            <p>{t('Avaa työtila ja tuo ensimmäinen CSV-tiedosto — tai katso ensin demotilaa esimerkkitiedoilla.')}</p>
+            <strong>{t('Valmis aloittamaan?')}</strong>
+            <p>{t('Avaa oma työtila ja tuo ensimmäinen CSV-tiedostosi.')}</p>
           </div>
           <Link to="/tuo" className="landing-cta">{t('Aloita tästä')}<ArrowRight size={17} /></Link>
         </div>

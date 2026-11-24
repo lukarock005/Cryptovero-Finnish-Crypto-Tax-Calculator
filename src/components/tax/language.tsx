@@ -1,6 +1,12 @@
 import { createContext, useContext, useEffect, useState, isValidElement, cloneElement, type ReactNode, type ReactElement } from 'react';
 export type Language='fi'|'en';
 const translations:Record<string,string>={
+'Valmis aloittamaan?':'Ready to get started?',
+'Avaa oma työtila ja tuo ensimmäinen CSV-tiedostosi.':'Open your personal workspace and import your first CSV file.',
+'Esimerkkityötila':'Sample workspace',
+'Esimerkkiaineisto · Nämä eivät ole omia tapahtumiasi.':'Sample data · These are not your personal transactions.',
+'Palaa omaan työtilaan':'Return to my workspace',
+'Avaa esimerkkiaineisto':'Open sample data',
 'Etusivu':'Home',
 'Aloita tästä':'Get started',
 'Ei tiliä eikä kirjautumista — tiedot pysyvät laitteellasi':'No account or sign-in — your data stays on your device',

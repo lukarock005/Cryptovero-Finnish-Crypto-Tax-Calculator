@@ -1,4 +1,5 @@
 # CryptoTax FI
+- [x] Varmista päälinkin etusivu, lisää näkyvä paluu työtilasta ja poista etusivun hintamaininnat
 - [x] Seed-round investments: USDC/USDT payment as disposal, per-token cost basis, locked/tranche vesting, export to tax calculation
 - [x] Audit all import and demo paths for consistent file selection and date handling
 - [x] Remove sign-in requirement and persist personal transactions on the user's device

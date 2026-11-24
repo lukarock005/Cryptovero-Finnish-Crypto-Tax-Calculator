@@ -42,12 +42,12 @@ export function Landing() {
           <h1>{t('Kryptojen veroilmoitus')}{' '}<span className="landing-accent">{t('ilman päänsärkyä')}</span></h1>
           <p className="landing-lead">{t('Tuo tapahtumat pörsseistä ja lompakoista, anna sovelluksen laskea FIFO-voittosi ja lataa valmis veroraportti OmaVeroa varten.')}</p>
           <ul className="landing-checks">
-            <li><Check size={16} />{t('Ei tiliä eikä vuosimaksua — tiedot pysyvät laitteellasi')}</li>
+            <li><Check size={16} />{t('Ei tiliä eikä kirjautumista — tiedot pysyvät laitteellasi')}</li>
             <li><Check size={16} />{t('FIFO-laskenta, hankintameno-olettama ja steikkaustulot')}</li>
             <li><Check size={16} />{t('Ainoa työkalu, jossa krypto-seed-sijoitukset mukana')}</li>
           </ul>
           <div className="landing-actions">
-            <Link to="/tuo" className="landing-cta">{t('Aloita ilmaiseksi')}<ArrowRight size={17} /></Link>
+            <Link to="/tuo" className="landing-cta">{t('Aloita tästä')}<ArrowRight size={17} /></Link>
             <Link to="/yleiskatsaus" className="landing-cta-ghost">{t('Katso demotilaa')}</Link>
           </div>
         </div>
@@ -59,7 +59,7 @@ export function Landing() {
 
       <section className="landing-section">
         <h2>{t('Kaikki kryptoverotukseen yhdessä paikassa')}</h2>
-        <p className="landing-sub">{t('Suunniteltu suomalaiselle kryptosijoittajalle — ei kirjanpitäjille, ei tilikausimaksuja.')}</p>
+        <p className="landing-sub">{t('Suunniteltu suomalaiselle kryptosijoittajalle — tapahtumista selkeään verolaskelmaan.')}</p>
         <div className="landing-grid">
           {features.map(f => (
             <div key={f.title} className="landing-card">
@@ -88,7 +88,7 @@ export function Landing() {
             <strong>{t('Valmis kokeilemaan?')}</strong>
             <p>{t('Avaa työtila ja tuo ensimmäinen CSV-tiedosto — tai katso ensin demotilaa esimerkkitiedoilla.')}</p>
           </div>
-          <Link to="/tuo" className="landing-cta">{t('Aloita ilmaiseksi')}<ArrowRight size={17} /></Link>
+          <Link to="/tuo" className="landing-cta">{t('Aloita tästä')}<ArrowRight size={17} /></Link>
         </div>
       </section>
 

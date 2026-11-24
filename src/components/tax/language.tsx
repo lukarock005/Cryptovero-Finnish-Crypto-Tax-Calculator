@@ -1,6 +1,10 @@
 import { createContext, useContext, useEffect, useState, isValidElement, cloneElement, type ReactNode, type ReactElement } from 'react';
 export type Language='fi'|'en';
 const translations:Record<string,string>={
+'Etusivu':'Home',
+'Aloita tästä':'Get started',
+'Ei tiliä eikä kirjautumista — tiedot pysyvät laitteellasi':'No account or sign-in — your data stays on your device',
+'Suunniteltu suomalaiselle kryptosijoittajalle — tapahtumista selkeään verolaskelmaan.':'Built for Finnish crypto investors — from transactions to a clear tax calculation.',
 'Tallennettu tälle laitteelle':'Saved on this device',
 'Laitteen tallennusta ei voi avata. Tarkista selaimen tallennusasetukset ja avaa äppi uudelleen.':'Device storage could not be opened. Check browser storage settings and reopen the app.',
 'Avataan laitteen tietoja…':'Opening device data…',

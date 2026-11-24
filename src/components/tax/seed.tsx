@@ -61,7 +61,7 @@ export function SeedInvestments() {
   }
 
   return <>
-    <PageHeading title={t('Seed-sijoitukset')} description={t('Kirjaa seed-kierrosten sijoitukset, tokenien vapautumiset ja vie ne verolaskelmaan.')}
+    <PageHeading title={t('Krypto-seed-sijoitukset')} description={t('Kirjaa kryptoprojektien seed-kierrokset (USDC/USDT-maksu), tokenien vapautumiset ja vie ne verolaskelmaan.')}
       action={<Button disabled={w.busy} onClick={() => setDraft(newSeedInvestment())}><Plus size={16} />{t('Uusi seed-sijoitus')}</Button>} />
 
     <div className="warning-box" style={{ marginBottom: 24 }}>

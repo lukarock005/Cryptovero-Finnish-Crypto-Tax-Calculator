@@ -35,3 +35,4 @@ th{background:var(--sky-bg);color:var(--navy);font-weight:600;letter-spacing:.04
 .step-number{border-color:var(--sky-bg)}.step.done .step-number,.step:first-child .step-number{background:var(--gradient-brand);color:var(--primary-foreground)}
 footer{color:var(--muted-foreground)}
 .metric-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.metric-value{font-size:27px}
+:root{--navy:oklch(.27 .045 170);--navy-2:oklch(.22 .035 165);--sky:oklch(.66 .1 150);--sky-bg:oklch(.96 .02 165)}

@@ -38,5 +38,6 @@ use the editor.
 - Installation is manifest-only with app icons and browser install prompts; do not add an offline service worker unless offline opening is explicitly requested.
 - Normalize exchange UTC date strings to ISO before parsing so Safari and server previews agree.
 - Use leaf route metadata and the shared Finnish workspace shell; financial styling uses semantic global CSS tokens.
+- Redirect the root URL to the canonical overview route and wrap content in the workspace shell; this keeps direct links and installed-app entry consistent.
 - Localize display text through the language context without translating stored asset identifiers or tax input; this preserves deterministic calculations across languages.
 - Merge browser-safe baseline transaction filter choices with imported values and give options explicit stored values; empty workspaces stay usable and language changes cannot alter filtering.

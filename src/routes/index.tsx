@@ -1,4 +1,6 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { Landing } from '@/components/tax/landing';
+import { createFileRoute, redirect } from '@tanstack/react-router';
 import { pageHead } from '@/lib/tax/head';
-export const Route = createFileRoute('/')({head:()=>pageHead('Kryptojen veroilmoitus ilman päänsärkyä','Suomalainen kryptoverotyökalu: CSV-tuonti, FIFO-laskenta, seed-sijoitukset ja veroraportti OmaVeroa varten.'),component:Landing});
+export const Route = createFileRoute('/')({
+  head: () => pageHead('Oma kryptoverotyötila', 'Avaa henkilökohtainen CryptoVero-työtila kryptotapahtumien tarkistamiseen ja verolaskentaan.'),
+  beforeLoad: () => { throw redirect({ to: '/yleiskatsaus', replace: true }); },
+});

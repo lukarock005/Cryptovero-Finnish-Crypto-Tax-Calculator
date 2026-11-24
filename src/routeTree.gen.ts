@@ -16,6 +16,7 @@ import { Route as SeedRouteImport } from './routes/seed'
 import { Route as TapahtumatRouteImport } from './routes/tapahtumat'
 import { Route as TuoRouteImport } from './routes/tuo'
 import { Route as VeroraporttiRouteImport } from './routes/veroraportti'
+import { Route as YleiskatsausRouteImport } from './routes/yleiskatsaus'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const VeroraporttiRoute = VeroraporttiRouteImport.update({
   path: '/veroraportti',
   getParentRoute: () => rootRouteImport,
 } as any)
+const YleiskatsausRoute = YleiskatsausRouteImport.update({
+  id: '/yleiskatsaus',
+  path: '/yleiskatsaus',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/tapahtumat': typeof TapahtumatRoute
   '/tuo': typeof TuoRoute
   '/veroraportti': typeof VeroraporttiRoute
+  '/yleiskatsaus': typeof YleiskatsausRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/tapahtumat': typeof TapahtumatRoute
   '/tuo': typeof TuoRoute
   '/veroraportti': typeof VeroraporttiRoute
+  '/yleiskatsaus': typeof YleiskatsausRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/tapahtumat': typeof TapahtumatRoute
   '/tuo': typeof TuoRoute
   '/veroraportti': typeof VeroraporttiRoute
+  '/yleiskatsaus': typeof YleiskatsausRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/tapahtumat'
     | '/tuo'
     | '/veroraportti'
+    | '/yleiskatsaus'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/tapahtumat'
     | '/tuo'
     | '/veroraportti'
+    | '/yleiskatsaus'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/tapahtumat'
     | '/tuo'
     | '/veroraportti'
+    | '/yleiskatsaus'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   TapahtumatRoute: typeof TapahtumatRoute
   TuoRoute: typeof TuoRoute
   VeroraporttiRoute: typeof VeroraporttiRoute
+  YleiskatsausRoute: typeof YleiskatsausRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VeroraporttiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/yleiskatsaus': {
+      id: '/yleiskatsaus'
+      path: '/yleiskatsaus'
+      fullPath: '/yleiskatsaus'
+      preLoaderRoute: typeof YleiskatsausRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   TapahtumatRoute: TapahtumatRoute,
   TuoRoute: TuoRoute,
   VeroraporttiRoute: VeroraporttiRoute,
+  YleiskatsausRoute: YleiskatsausRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

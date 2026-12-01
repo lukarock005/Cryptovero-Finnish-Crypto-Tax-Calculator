@@ -1,4 +1,5 @@
 # CryptoTax FI
+- [x] Create root TASKS.md from roadmap.md and PRD.md for the course assignment; verify src/ and tests (41 passed; existing lint findings recorded in TASKS.md)
 - [x] Varmista päälinkin etusivu, lisää näkyvä paluu työtilasta ja poista etusivun hintamaininnat
 - [x] Seed-round investments: USDC/USDT payment as disposal, per-token cost basis, locked/tranche vesting, export to tax calculation
 - [x] Audit all import and demo paths for consistent file selection and date handling

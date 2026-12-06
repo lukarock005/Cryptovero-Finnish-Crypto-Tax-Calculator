@@ -1,8 +1,8 @@
 # CryptoVero — Development Checklist
 
-Course assignment deliverable based on `PRD.md`, reconciled with the current application and verification on 1 December 2026.
+Development checklist based on `PRD.md`, reconciled with the current application and verification on 1 December 2026.
 
-## Product and assignment deliverables
+## Product deliverables
 - [x] Define the investor's problem, audience, inputs, outputs and acceptance criteria in `PRD.md`.
 - [x] Document setup, local storage, backups, installation and limitations in `README.md`.
 - [x] Include the import → review → report flow diagram (`diagram.png`).

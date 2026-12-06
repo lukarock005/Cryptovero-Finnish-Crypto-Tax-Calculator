@@ -1,6 +1,6 @@
 # CryptoVero — Development Checklist
 
-Course assignment deliverable based on `PRD.md` and `roadmap.md`, reconciled with the current application and verification on 1 December 2026.
+Course assignment deliverable based on `PRD.md`, reconciled with the current application and verification on 1 December 2026.
 
 ## Product and assignment deliverables
 - [x] Define the investor's problem, audience, inputs, outputs and acceptance criteria in `PRD.md`.
@@ -52,7 +52,7 @@ The source is **not lint-clean**: `eslint src` reports 989 errors and 11 warning
 - [ ] Review and fix the two non-formatting lint findings, then format owned source files without editing generated integration/router files.
 - [ ] Review the workspace effect dependency without changing manual tax-year selection behavior.
 - [ ] Review component-export development warnings and rerun lint after cleanup.
-- [ ] Reconcile older PRD/roadmap wording with current behavior: PDFs support both languages, reviewed reports may include unresolved warnings, and the small-disposal rule has partial coverage.
+- [ ] Reconcile older PRD wording with current behavior: PDFs support both languages, reviewed reports may include unresolved warnings, and the small-disposal rule has partial coverage.
 
 ## Boundaries and future validation
 - [ ] Validate specialized tax cases, NFTs, derivatives and crypto-denominated fees before expanding their support.

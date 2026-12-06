@@ -21,19 +21,21 @@ Use **Lataa varmuuskopio / Download backup** to save a JSON copy containing tran
 ## Classroom demonstration
 
 1. Open **Tuo tapahtumat / Import transactions** and switch the language in the top-right corner.
-2. Choose **Avaa demotila / Open demo mode**, inspect the sample preview, then import all 12 rows.
-3. Review an ETH sale and its FIFO acquisition lot. The sample includes prior-year purchases.
-4. Correct the UNKNOWN purchase's missing value to EUR 50 (demonstration data only).
-5. Mark the fake USDC incoming token as spam, write a reason, and save its exclusion.
-6. Review the annual tax summary, confirm the data and download the Finnish PDF and CSV exports.
+2. Import a CSV export (for example a Coinbase export) and inspect the preview, duplicates and rejected rows.
+3. Open **Tapahtumat / Transactions**, review a sale and its FIFO acquisition lots, and fix the items marked for review.
+4. Set the provider country for providers without one, using the bulk panel.
+5. Add a round under **Krypto-seed-sijoitukset / Crypto seed investments** and export it to the transactions.
+6. Review the overview and estimated tax, then download the PDF report in Finnish or English and the CSV exports.
 
-Demo data is separate from personal device data and is cleared on reload. Exiting a demo restores the personal workspace without changing it. Importing a selected CSV directly in the personal workspace persists it without an account; opening demo mode with a selected file keeps that file selected.
+Optional sample data (**Avaa esimerkkiaineisto / Open sample data**) is kept separate from personal device data and is cleared on reload.
 
 ## Assignment files
 
 - `PRD.md`: idea, audience, scope, flow, acceptance tests and limitations.
 - `diagram.png`: visual import → review → report flow.
-- `roadmap.md`: implementation checklist.
+- `TASKS.md`: development checklist.
+- `AGENTS.md`: instructions for AI coding assistants.
+- `src/`: application code.
 
 ## Verified
 
@@ -41,4 +43,4 @@ Automated tests cover cross-year FIFO, gains/losses, swaps, internal transfers, 
 
 ## Important limitations
 
-This is a working core prototype, not a certified tax product. Review the report against your own records and official guidance before filing. It does not submit a tax return. Only 2026 core rules have been reviewed; other years are blocked pending rule review. NFT/derivative rules, crypto-denominated fee treatment, small-disposal exemptions and special cases need further treatment. Multi-row exchange formats may need consolidation. Historical pricing is an optional CoinGecko daily reference, not an exact execution-time valuation; missing prices remain manual review items. DexScreener current liquidity cannot establish historical value or prove token safety. Hosting/storage and data providers can incur usage costs.
+This is a working core prototype, not a certified tax product. Review the report against your own records and official guidance before filing. It does not submit a tax return. Only 2026 core rules have been reviewed; other years are blocked pending rule review. NFT/derivative rules, crypto-denominated fee treatment and special cases need further treatment. The 1 000 € small-disposal rule is applied to crypto only; the real rule covers all of a person's disposals for the year. Multi-row exchange formats may need consolidation. Historical pricing is an optional CoinGecko daily reference, not an exact execution-time valuation; missing prices remain manual review items. DexScreener current liquidity cannot establish historical value or prove token safety. Hosting/storage and data providers can incur usage costs.

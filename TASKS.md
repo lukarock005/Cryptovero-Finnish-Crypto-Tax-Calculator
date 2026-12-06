@@ -22,7 +22,8 @@ Development checklist based on `PRD.md`, reconciled with the current application
 - [x] Calculate cross-year FIFO lots, disposals, gains, losses and crypto swaps using Decimal.js.
 - [x] Preserve acquisition costs for matched internal transfers.
 - [x] Calculate staking/lending/airdrop capital income and mining earned income.
-- [x] Cover deemed acquisition cost, the small-disposal rule and the capital-tax estimate with tests.
+- [x] Test the €1,000 small-disposal calculation using cryptocurrency disposal proceeds and costs recorded in CryptoVero.
+- [x] Cover deemed acquisition cost and the capital-tax estimate with tests.
 - [x] Flag missing prices, acquisition history, suspicious tokens and unknown provider jurisdiction.
 - [x] Allow corrections and reasoned exclusion/restoration with audit history.
 - [x] Record crypto seed investments, USDC/USDT payments, token cost basis and vesting/unlocks.
@@ -61,3 +62,5 @@ The source is **not lint-clean**: `eslint src` reports 989 errors and 11 warning
 - [ ] Recheck mobile layouts and both report languages/PDF contents before a release; this audit exercised desktop workspace navigation, not every report/export combination.
 
 Historical market prices remain optional daily references, not verified execution-time valuations. The PDF is a supporting calculation, not an official tax return; users enter figures in OmaVero themselves. Automatic wallet/exchange synchronization is not implemented. Hosting and external data services may incur costs.
+
+CryptoVero only processes cryptocurrency transactions. Its €1,000 threshold calculation is based on the crypto disposals recorded in the application and does not include other asset classes. If the taxpayer has other qualifying disposals, those must be considered separately when determining whether the statutory annual threshold is exceeded.

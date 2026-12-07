@@ -2,6 +2,8 @@
 
 Personal Finnish crypto-tax workspace with a Finnish / English interface.
 
+Link for the website https://cryptovero.lovable.app/
+
 ## Run
 
 ```sh

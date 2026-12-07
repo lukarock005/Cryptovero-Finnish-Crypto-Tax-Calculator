@@ -72,10 +72,10 @@ export function SeedInvestments() {
     {draft && <section className="settings-section" style={{ marginBottom: 24 }}>
       <h2>{t('Uusi seed-sijoitus')}</h2>
       <div className="form-grid">
-        <Field label="Projekti"><input value={draft.project} onChange={e => set({ project: e.target.value })} placeholder="Esimerkiksi Nova Protocol" /></Field>
+        <Field label="Projekti"><input value={draft.project} onChange={e => set({ project: e.target.value })} placeholder={t("Esimerkiksi Nova Protocol")} /></Field>
         <Field label="Token"><input value={draft.token} onChange={e => set({ token: e.target.value.toUpperCase() })} placeholder="NOVA" /></Field>
         <Field label="Verkko"><input value={draft.network} onChange={e => set({ network: e.target.value })} placeholder="Ethereum" /></Field>
-        <Field label="Tokenin sopimus"><input value={draft.contract} onChange={e => set({ contract: e.target.value })} placeholder="0x… (valinnainen)" /></Field>
+        <Field label="Tokenin sopimus"><input value={draft.contract} onChange={e => set({ contract: e.target.value })} placeholder={t("0x… (valinnainen)")} /></Field>
         <Field label="Maksupäivä"><input type="datetime-local" value={toInput(draft.payDate)} onChange={e => set({ payDate: toIso(e.target.value) })} /></Field>
         <Field label="Maksettu euroina"><input inputMode="decimal" value={draft.payEur} onChange={e => set({ payEur: e.target.value })} placeholder="2000" /></Field>
         <Field label="Maksuvaluutta"><select value={draft.payCurrency} onChange={e => set({ payCurrency: e.target.value as 'USDC' | 'USDT' })}><option>USDC</option><option>USDT</option></select></Field>
